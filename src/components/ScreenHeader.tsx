@@ -15,7 +15,7 @@ interface ScreenHeaderProps {
 
 export function ScreenHeader({ title, back = true, onBack, right, tone = 'dark' }: ScreenHeaderProps) {
   const color = tone === 'light' ? '#FFFFFF' : '#0F172A';
-  const handleBack = onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/(tabs)')));
+  const handleBack = onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')));
   return (
     <View className="h-14 flex-row items-center px-4">
       <View className="w-10 items-start">

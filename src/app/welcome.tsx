@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Link, router } from 'expo-router';
+import { Link, Redirect, router } from 'expo-router';
 import { BarChart3, DoorOpen, Wallet } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
@@ -7,6 +7,7 @@ import { Logo } from '@/components/Logo';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { HOUSE_IMAGE } from '@/data/mock';
+import { useAuthStore } from '@/store/useAuthStore';
 
 const FEATURES = [
   { icon: DoorOpen, title: 'Easy Room Management', body: 'Track every room, its status and who lives there.' },
@@ -15,6 +16,9 @@ const FEATURES = [
 ];
 
 export default function OnboardingScreen() {
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  if (isAuthenticated) return <Redirect href="/" />;
+
   return (
     <Screen bottom className="bg-white">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
@@ -55,10 +59,10 @@ export default function OnboardingScreen() {
         <View className="flex-1" />
 
         <View className="px-6 pb-6 pt-6">
-          <PrimaryButton label="Start Now" onPress={() => router.push('/login')} />
+          <PrimaryButton label="Start Now" onPress={() => router.replace('/login')} />
           <View className="mt-4 flex-row items-center justify-center">
             <Text className="text-sm text-ink-500">Already have an account? </Text>
-            <Link href="/login" asChild>
+            <Link href="/login" replace asChild>
               <Pressable hitSlop={8}>
                 <Text className="text-sm font-semibold text-primary-600">Login</Text>
               </Pressable>

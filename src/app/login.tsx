@@ -1,3 +1,4 @@
+import { Redirect, router } from 'expo-router';
 import { Check, Eye, EyeOff, Lock, Mail } from 'lucide-react-native';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
@@ -9,7 +10,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { useAuthStore } from '@/store/useAuthStore';
 
 export default function LoginScreen() {
-  const { login, loginWithGoogle, rememberMe, setRememberMe } = useAuthStore();
+  const { login, loginWithGoogle, rememberMe, setRememberMe, isAuthenticated } = useAuthStore();
   const [email, setEmail] = useState('andrew.parker@rentsync.app');
   const [password, setPassword] = useState('password');
   const [showPassword, setShowPassword] = useState(false);
@@ -33,9 +34,11 @@ export default function LoginScreen() {
     setLoading(null);
   };
 
+  if (isAuthenticated) return <Redirect href="/" />;
+
   return (
     <Screen bottom className="bg-white">
-      <ScreenHeader title="" />
+      <ScreenHeader title="" onBack={() => router.replace('/welcome')} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1">
         <ScrollView
           contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingBottom: 24 }}

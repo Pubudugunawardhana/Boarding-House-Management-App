@@ -16,8 +16,14 @@ cssInterop(Image, { className: 'style' });
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
+/**
+ * Root navigator.
+ *
+ * Auth gating is done with <Redirect /> inside the route groups:
+ *   - `/welcome` and `/login` redirect to `/` when signed in
+ *   - the `(app)` group redirects to `/welcome` when signed out
+ */
 export default function RootLayout() {
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const hasHydrated = useAuthStore((s) => s.hasHydrated);
   const setHasHydrated = useAuthStore((s) => s.setHasHydrated);
 
@@ -39,16 +45,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#F5F7FB' } }}>
-        <Stack.Protected guard={!isAuthenticated}>
-          <Stack.Screen name="index" />
-          <Stack.Screen name="login" />
-        </Stack.Protected>
-        <Stack.Protected guard={isAuthenticated}>
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="room/[id]" />
-          <Stack.Screen name="tenants" />
-          <Stack.Screen name="payment/new" options={{ presentation: 'modal' }} />
-        </Stack.Protected>
+        <Stack.Screen name="(app)" />
+        <Stack.Screen name="welcome" />
+        <Stack.Screen name="login" />
       </Stack>
     </SafeAreaProvider>
   );

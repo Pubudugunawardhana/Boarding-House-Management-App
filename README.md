@@ -46,18 +46,20 @@ password of 4+ characters signs in, as does **Continue with Google**. Turn off
 ```
 src/
   app/                 Expo Router routes
-    _layout.tsx        root stack + auth gate (Stack.Protected)
-    index.tsx          1. Onboarding
-    login.tsx          2. Login
-    (tabs)/            bottom tab bar (custom TabBar with centre "+" button)
-      index.tsx        3. Home / dashboard
-      rooms.tsx        4. Room list
-      payments.tsx     7. Payments (grouped by month)
-      reports.tsx      9. Reports / analytics
-      profile.tsx      10. Profile & settings
-    room/[id].tsx      5. Room details
-    tenants.tsx        6. Tenant directory
-    payment/new.tsx    8. Add payment form
+    _layout.tsx        root stack (welcome, login, (app))
+    welcome.tsx        1. Onboarding            → redirects to / when signed in
+    login.tsx          2. Login                 → redirects to / when signed in
+    (app)/
+      _layout.tsx      auth gate: redirects to /welcome when signed out
+      (tabs)/          bottom tab bar (custom TabBar with centre "+" button)
+        index.tsx      3. Home / dashboard      (/)
+        rooms.tsx      4. Room list             (/rooms)
+        payments.tsx   7. Payments, by month    (/payments)
+        reports.tsx    9. Reports / analytics   (/reports)
+        profile.tsx    10. Profile & settings   (/profile)
+      room/[id].tsx    5. Room details          (/room/A-01)
+      tenants.tsx      6. Tenant directory      (/tenants)
+      payment/new.tsx  8. Add payment form      (/payment/new, modal)
   components/          reusable UI (cards, chips, sheets, chart, tab bar…)
   store/               Zustand stores (auth + app data)
   data/mock.ts         generated mock dataset (24 rooms, 20 tenants, 6 months of payments)

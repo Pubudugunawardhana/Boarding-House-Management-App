@@ -64,7 +64,7 @@ export default function RoomDetailScreen() {
     return (
       <Screen className="items-center justify-center px-6">
         <Text className="text-base font-semibold text-ink-900">Room not found</Text>
-        <PrimaryButton label="Back to rooms" variant="ghost" onPress={() => router.replace('/(tabs)/rooms')} className="mt-4" />
+        <PrimaryButton label="Back to rooms" variant="ghost" onPress={() => router.replace('/rooms')} className="mt-4" />
       </Screen>
     );
   }
@@ -90,7 +90,7 @@ export default function RoomDetailScreen() {
           />
           <View className="absolute left-4 flex-row" style={{ top: insets.top + 8 }}>
             <Pressable
-              onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/rooms'))}
+              onPress={() => (router.canGoBack() ? router.back() : router.replace('/rooms'))}
               accessibilityLabel="Go back"
               className="h-10 w-10 items-center justify-center rounded-full bg-white/90"
             >
@@ -195,7 +195,7 @@ export default function RoomDetailScreen() {
             label={tenant ? 'View Payments' : 'Record Payment'}
             onPress={() =>
               tenant
-                ? router.push({ pathname: '/(tabs)/payments', params: { q: tenant.name } })
+                ? router.push({ pathname: '/payments', params: { q: tenant.name } })
                 : router.push('/payment/new')
             }
           />

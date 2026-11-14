@@ -69,7 +69,7 @@ export default function AddPaymentScreen() {
     setSaving(true);
     addPayment({ tenantId, period, amount: value, date, method, notes });
     setSaving(false);
-    router.replace({ pathname: '/(tabs)/payments', params: { added: '1' } });
+    router.replace({ pathname: '/payments', params: { added: '1' } });
   };
 
   return (
@@ -79,7 +79,7 @@ export default function AddPaymentScreen() {
         back={false}
         right={
           <Pressable
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/payments'))}
+            onPress={() => (router.canGoBack() ? router.back() : router.replace('/payments'))}
             hitSlop={10}
             accessibilityLabel="Close"
             className="h-9 w-9 items-center justify-center rounded-full bg-white"

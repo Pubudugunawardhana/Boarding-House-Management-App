@@ -74,16 +74,16 @@ export default function HomeScreen() {
 
         {/* Quick actions */}
         <View className="mx-5 mt-5 flex-row rounded-2xl bg-white px-2 py-4">
-          <QuickAction label="Rooms" href="/(tabs)/rooms" icon={<DoorOpen size={24} color="#2563EB" />} />
+          <QuickAction label="Rooms" href="/rooms" icon={<DoorOpen size={24} color="#2563EB" />} />
           <QuickAction label="Tenants" href="/tenants" icon={<Users size={24} color="#2563EB" />} />
-          <QuickAction label="Payments" href="/(tabs)/payments" icon={<Wallet size={24} color="#2563EB" />} />
-          <QuickAction label="Reports" href="/(tabs)/reports" icon={<BarChart3 size={24} color="#2563EB" />} />
+          <QuickAction label="Payments" href="/payments" icon={<Wallet size={24} color="#2563EB" />} />
+          <QuickAction label="Reports" href="/reports" icon={<BarChart3 size={24} color="#2563EB" />} />
         </View>
 
         {/* Recent payments */}
         <View className="mx-5 mt-6 flex-row items-center justify-between">
           <Text className="text-base font-bold text-ink-900">Payments This Month</Text>
-          <Link href="/(tabs)/payments" asChild>
+          <Link href="/payments" asChild>
             <Pressable hitSlop={8}>
               <Text className="text-sm font-semibold text-primary-600">View All</Text>
             </Pressable>
