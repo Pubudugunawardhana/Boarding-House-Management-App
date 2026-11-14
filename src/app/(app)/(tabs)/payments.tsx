@@ -20,21 +20,20 @@ export default function PaymentsScreen() {
   const tenants = useAppStore((s) => s.tenants);
   const [query, setQuery] = useState(params.q ?? '');
   const [filter, setFilter] = useState<Filter>('all');
-  const [toast, setToast] = useState<string | null>(null);
 
-  useEffect(() => {
+  // Sync the search box when another screen deep-links here with ?q= (derived state, no effect needed).
+  const [lastQ, setLastQ] = useState(params.q);
+  if (params.q !== lastQ) {
+    setLastQ(params.q);
     if (params.q !== undefined) setQuery(params.q);
-  }, [params.q]);
+  }
 
+  // Show the "saved" banner while ?added=1 is present, then clear the param.
+  const toast = params.added ? 'Payment saved successfully' : null;
   useEffect(() => {
-    if (params.added) {
-      setToast('Payment saved successfully');
-      const t = setTimeout(() => {
-        setToast(null);
-        router.setParams({ added: undefined });
-      }, 2500);
-      return () => clearTimeout(t);
-    }
+    if (!params.added) return;
+    const t = setTimeout(() => router.setParams({ added: undefined }), 2500);
+    return () => clearTimeout(t);
   }, [params.added]);
 
   const tenantById = useMemo(() => new Map(tenants.map((t) => [t.id, t])), [tenants]);

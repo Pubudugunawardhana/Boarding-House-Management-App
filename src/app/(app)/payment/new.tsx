@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { Banknote, Calendar, CreditCard, Landmark, Smartphone, User, X } from 'lucide-react-native';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { Avatar } from '@/components/Avatar';
@@ -42,10 +42,12 @@ export default function AddPaymentScreen() {
   const tenant = activeTenants.find((t) => t.id === tenantId);
   const room = tenant?.roomId ? roomById.get(tenant.roomId) : undefined;
 
-  // Pre-fill the amount with the room price whenever the tenant changes.
-  useEffect(() => {
+  // Pre-fill the amount with the room price whenever the tenant changes (derived state, no effect needed).
+  const [lastRoomId, setLastRoomId] = useState(room?.id);
+  if (room?.id !== lastRoomId) {
+    setLastRoomId(room?.id);
     if (room) setAmount(String(room.price));
-  }, [room?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
 
   const openBill = useMemo(
     () => payments.find((p) => p.tenantId === tenantId && p.period === period && p.status !== 'paid'),
